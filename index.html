@@ -189,6 +189,66 @@ nav.days a.is-complete[aria-current="page"]{opacity:.68}
   .selector-stack{background:var(--page)}
   .day-completion{border-color:var(--accent)}
 }
+
+/* Simplified session flow: one Done button, totals, rest, undo */
+.session-bar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;box-shadow:0 1px 4px #0003}
+.progress-line{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:14px}
+.progress-track{height:8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin:8px 0 12px}
+.progress-fill{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .35s ease}
+.session-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.session-controls button{min-height:44px;border-radius:10px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:var(--reset);color:var(--accent);font:inherit;font-weight:800;font-size:13.5px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+.session-controls button:focus-visible,.done-btn:focus-visible,.rest-bar button:focus-visible,.undo-toast button:focus-visible,.week-banner button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tight-toggle[aria-pressed="true"]{background:#b45309;border-color:#b45309;color:#fff}
+.rest-adjust{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.rest-adjust button{min-width:44px;padding-left:6px;padding-right:6px}
+.rest-value{font-weight:800;font-variant-numeric:tabular-nums;min-width:76px;text-align:center;font-size:13.5px}
+.week-banner{background:var(--accent-deep);color:#fff;border-radius:14px;padding:16px;margin:0 0 14px;text-align:center}
+.week-banner h2{margin:0 0 6px;font-size:19px}
+.week-banner p{margin:0 0 12px;opacity:.94}
+.week-banner button{min-height:48px;border:0;border-radius:10px;background:#fff;color:#0b3f3a;font:inherit;font-weight:800;padding:11px 18px;cursor:pointer;touch-action:manipulation}
+.ex{scroll-margin-top:132px}
+.ex.is-done-card .video-demo,.ex.is-done-card .pficon,.ex.is-done-card .cardio-icon{filter:grayscale(.85);opacity:.45}
+.ex.is-done-card .extop h3,.ex.is-done-card .dose,.ex.is-done-card .cue,.ex.is-done-card .tilt{opacity:.5}
+.ex.is-up-next{box-shadow:0 0 0 2px var(--accent),0 4px 14px #0004}
+.upnext-badge{display:none;font-size:11px;font-weight:800;background:var(--accent);color:#062b28;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ex.is-up-next .upnext-badge{display:inline-block}
+.tight-focus{display:none;font-size:11px;font-weight:800;background:#b45309;color:#fff;padding:3px 10px;border-radius:999px;white-space:nowrap}
+body.tight-mode .tight-focus{display:inline-block}
+body.tight-mode .pf-swap-out{display:none!important}
+body:not(.tight-mode) .pf-swap-in{display:none!important}
+body.tight-mode .pf-reverse{box-shadow:0 0 0 2px #b45309,0 4px 14px #0004}
+.pf-tight-note{display:none}
+body.tight-mode .pf-tight-note{display:block}
+.total-reps{font-size:38px;line-height:1.05;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.total-reps span{font-size:16px;font-weight:800}
+.breakdown{margin:5px 0 0;color:var(--muted);font-size:13.5px;font-weight:700}
+.phase-label{margin:6px 0 0;font-size:19px;font-weight:800;color:var(--accent);min-height:26px}
+.done-btn{display:block;width:100%;min-height:56px;margin-top:10px;border:0;border-radius:11px;background:var(--accent-deep);color:#fff;font:inherit;font-size:18px;font-weight:800;padding:13px 14px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.done-btn.is-done{background:var(--reset);color:var(--muted);border:1px solid var(--line);font-size:15px;min-height:48px}
+.widget-foot{display:flex;align-items:center;gap:10px;margin-top:8px}
+.widget-foot .timer-status{flex:1;margin:0}
+.widget-reset{min-height:44px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:9px;background:var(--reset);color:var(--accent);font:inherit;font-weight:800;font-size:13px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+.widget-reset:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.rest-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:20;width:min(680px,100%);display:flex;align-items:center;gap:8px;background:#0b3f3a;color:#fff;padding:12px 14px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),12px);border-radius:16px 16px 0 0;box-shadow:0 -4px 18px #0006}
+.rest-bar[hidden],.undo-toast[hidden],.week-banner[hidden]{display:none!important}
+.rest-label{flex:1;min-width:0;font-weight:800;font-size:14px}
+.rest-label small{display:block;font-weight:600;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rest-count{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.rest-bar button{min-height:44px;min-width:44px;border:1px solid rgba(255,255,255,.4);border-radius:9px;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:800;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+.rest-bar .rest-skip{background:#fff;color:#0b3f3a;border-color:#fff}
+.undo-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:21;width:min(652px,calc(100% - 28px));display:flex;align-items:center;gap:10px;background:#12211f;color:#e9f2f2;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;box-shadow:0 6px 20px #0007}
+body.rest-active .undo-toast{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.undo-toast span{flex:1;font-weight:700;font-size:14px;min-width:0}
+.undo-toast button{min-height:44px;border:0;border-radius:9px;background:var(--accent);color:#062b28;font:inherit;font-weight:800;padding:8px 16px;cursor:pointer;touch-action:manipulation}
+@media(max-width:560px){
+  .ex{scroll-margin-top:206px}
+  .rest-adjust{margin-left:0}
+  .rest-count{font-size:26px}
+  .rest-bar{gap:6px;padding-left:10px;padding-right:10px}
+  .rest-bar button{padding-left:8px;padding-right:8px}
+}
+@media(prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+@supports not (background:color-mix(in srgb,black,white)){.session-controls button,.widget-reset{border-color:var(--accent)}}
 </style></head><body>
 <header class="hero"><div class="wrap" style="padding:0">
 <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">Light</button>
@@ -202,6 +262,31 @@ nav.days a.is-complete[aria-current="page"]{opacity:.68}
 <nav class="days" aria-label="Choose workout day"><a href="#d1" aria-current="page">D1</a><a href="#d2">D2</a><a href="#d3">D3</a><a href="#d4">D4</a><a href="#d5">D5</a><a href="#d6">D6</a><a href="#d7">D7</a></nav>
 </div>
 <p class="progression-note">Each week builds on the last — finish all 7 days, then move to the next week.</p>
+<div class="session-bar">
+<div class="progress-line"><span id="progress-text">Week 1 of 8 · 0 of 7 days done</span><span id="progress-pct">0%</span></div>
+<div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="session-controls">
+<button type="button" class="tight-toggle" id="tight-toggle" aria-pressed="false">Tight/sore today: Off</button>
+<span class="rest-adjust"><button type="button" id="rest-minus" aria-label="Shorten rest by 15 seconds">−15</button><span class="rest-value" id="rest-value">Rest 0:45</span><button type="button" id="rest-plus" aria-label="Lengthen rest by 15 seconds">+15</button></span>
+<button type="button" id="rest-start">Start rest</button>
+</div>
+</div>
+<div class="week-banner" id="week-banner" hidden>
+<h2 id="week-banner-title">Week complete</h2>
+<p id="week-banner-text">All 7 days done.</p>
+<button type="button" id="week-banner-btn">Start next week</button>
+</div>
+<div class="rest-bar" id="rest-bar" hidden role="timer" aria-label="Rest timer">
+<div class="rest-label">Rest<small id="rest-next"></small></div>
+<div class="rest-count" id="rest-count">0:45</div>
+<button type="button" id="rest-bar-minus" aria-label="Shorten this rest by 15 seconds">−15</button>
+<button type="button" id="rest-bar-plus" aria-label="Lengthen this rest by 15 seconds">+15</button>
+<button type="button" class="rest-skip" id="rest-skip">Skip</button>
+</div>
+<div class="undo-toast" id="undo-toast" hidden>
+<span id="undo-text">Marked done</span>
+<button type="button" id="undo-btn">Undo</button>
+</div>
 <div class="rule"><h2>The 3 rules for hips that tilt forward</h2>
 <ul>
 <li><b>Stretch the front:</b> hip flexors are usually the tightest link — that's the half-kneeling stretch.</li>
@@ -665,31 +750,152 @@ misalignment — if pain persists, see a physio. And if ED is new or persistent,
 (function(){
   'use strict';
 
+  /* ---------- Persistent state (on-device, hash as fallback) ---------- */
+  var STORAGE_KEY='hip-mobility-guide-v1';
+  var state={week:1,day:0,light:false,tight:false,restSec:45,doneDays:{},doneEx:{}};
+  function loadState(){
+    try{
+      var raw=window.localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        var parsed=JSON.parse(raw);
+        if(parsed&&typeof parsed==='object'){
+          if(parsed.week>=1&&parsed.week<=8){state.week=parsed.week;}
+          if(parsed.day>=0&&parsed.day<=6){state.day=parsed.day;}
+          state.light=Boolean(parsed.light);
+          state.tight=Boolean(parsed.tight);
+          if(parsed.restSec>=15&&parsed.restSec<=300){state.restSec=parsed.restSec;}
+          if(parsed.doneDays&&typeof parsed.doneDays==='object'){state.doneDays=parsed.doneDays;}
+          if(parsed.doneEx&&typeof parsed.doneEx==='object'){state.doneEx=parsed.doneEx;}
+        }
+      }
+    }catch(e){}
+  }
+  function saveState(){
+    try{window.localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}
+  }
+  function parseHashState(){
+    var out={};
+    try{
+      var h=window.location.hash||'';
+      var dm=h.match(/d([1-7])(?![0-9])/);if(!dm){dm=h.match(/d([1-7])$/);}
+      if(dm){out.day=parseInt(dm[1],10);}
+      var wm=h.match(/-w([1-8])(?![0-9])/);if(wm){out.week=parseInt(wm[1],10);}
+      if(h.indexOf('-light')!==-1){out.light=true;}
+      var doneMatch=h.match(/done\.([0-9]+(?:\.[0-9]+)*)/);
+      if(doneMatch){out.masks=doneMatch[1].split('.').map(function(s){return parseInt(s,10)||0;});}
+    }catch(e){}
+    return out;
+  }
+  loadState();
+  var hashState=parseHashState();
+  if(hashState.week){state.week=hashState.week;}
+  if(hashState.light){state.light=true;}
+  if(hashState.masks){
+    hashState.masks.forEach(function(mask,wi){
+      if(!mask){return;}
+      var st=state.doneDays[wi+1]||(state.doneDays[wi+1]={});
+      for(var d=0;d<7;d++){if(mask&(1<<d)){st[d]=true;}}
+    });
+  }
+  var currentWeek=state.week;
+  var currentDayIndex=0;
+  function syncHashState(){
+    try{
+      var masks=[];var any=false;
+      for(var w=1;w<=8;w++){
+        var m=0;var st=state.doneDays[w]||{};
+        for(var d=0;d<7;d++){if(st[d]){m|=(1<<d);any=true;}}
+        masks.push(m);
+      }
+      var hash='#d'+(currentDayIndex+1)+'-w'+currentWeek;
+      if(state.light){hash+='-light';}
+      if(any){hash+='-done.'+masks.join('.');}
+      if(window.location.hash!==hash&&window.history&&window.history.replaceState){
+        window.history.replaceState(null,'',hash);
+      }
+    }catch(e){}
+  }
+  function persist(){
+    state.week=currentWeek;
+    state.day=currentDayIndex;
+    saveState();
+    syncHashState();
+  }
+
+  /* ---------- Sound, vibration, wake lock ---------- */
+  var audioContext=null;
+  function ensureAudio(){
+    try{
+      if(!audioContext){
+        var AudioCtor=window.AudioContext||window.webkitAudioContext;
+        if(AudioCtor){audioContext=new AudioCtor();}
+      }
+      if(audioContext&&audioContext.state==='suspended'){audioContext.resume();}
+    }catch(e){}
+  }
+  function beep(freq,dur){
+    try{
+      if(!audioContext){return;}
+      var oscillator=audioContext.createOscillator();
+      var gain=audioContext.createGain();
+      oscillator.type='sine';
+      oscillator.frequency.setValueAtTime(freq||660,audioContext.currentTime);
+      gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.16,audioContext.currentTime+.015);
+      gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+(dur||.16));
+      oscillator.connect(gain);gain.connect(audioContext.destination);
+      oscillator.start();oscillator.stop(audioContext.currentTime+(dur||.16)+.02);
+    }catch(e){}
+  }
+  function vibrate(pattern){
+    try{if(navigator.vibrate){navigator.vibrate(pattern);}}catch(e){}
+  }
+  var wakeLock=null;
+  function requestWakeLock(){
+    try{
+      if(!('wakeLock' in navigator)||wakeLock){return;}
+      navigator.wakeLock.request('screen').then(function(lock){
+        wakeLock=lock;
+        lock.addEventListener('release',function(){wakeLock=null;});
+      }).catch(function(){});
+    }catch(e){}
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible'){requestWakeLock();}
+  });
+  document.addEventListener('pointerdown',function(){ensureAudio();requestWakeLock();},{once:true});
+  requestWakeLock();
+
+  /* ---------- Theme ---------- */
   var themeButton=document.querySelector('.theme-toggle');
   function updateThemeButton(){
-    var isLight=document.documentElement.classList.contains('light');
-    themeButton.textContent=isLight?'Dark':'Light';
-    themeButton.setAttribute('aria-label',isLight?'Switch to dark theme':'Switch to light theme');
-    themeButton.setAttribute('aria-pressed',String(isLight));
+    themeButton.textContent=state.light?'Dark':'Light';
+    themeButton.setAttribute('aria-label',state.light?'Switch to dark theme':'Switch to light theme');
+    themeButton.setAttribute('aria-pressed',String(state.light));
   }
+  if(state.light){document.documentElement.classList.add('light');}
   themeButton.addEventListener('click',function(){
-    document.documentElement.classList.toggle('light');
+    state.light=!state.light;
+    document.documentElement.classList.toggle('light',state.light);
     updateThemeButton();
-    if(typeof syncHashState==='function'){syncHashState();}
+    persist();
   });
   updateThemeButton();
 
+  /* ---------- Pelvic-floor group (with tight/sore swap cards) ---------- */
   var dayLinks=Array.prototype.slice.call(document.querySelectorAll('nav.days a'));
   var daySections=Array.prototype.slice.call(document.querySelectorAll('.day'));
   function pelvicFloorCard(kind){
     var details={
-      pulses:{title:'Kegel Pulses — strength (Mojo)',dose:'1-sec squeeze, 1-sec release × 10, 2 sets',cue:"Squeeze like stopping gas; breathe normally, don't clench glutes or abs."},
-      holds:{title:'Kegel Holds — endurance (Mojo)',dose:'5-sec squeeze, 5-sec relax × 8–10, 2 sets',cue:'Build up to 10-sec holds over weeks.'},
-      reverse:{title:'Reverse Kegels (Mojo)',dose:'Gentle release/push 3–5 sec × 8–10',cue:'Think: let the pelvic floor drop and expand, like releasing to urinate.'}
+      pulses:{title:'Kegel Pulses — strength (Mojo)',dose:'1-sec squeeze, 1-sec release × 10, 2 sets',cue:"Squeeze like stopping gas; breathe normally, don't clench glutes or abs.",cls:'pf-swap-out'},
+      holds:{title:'Kegel Holds — endurance (Mojo)',dose:'5-sec squeeze, 5-sec relax × 8–10, 2 sets',cue:'Build up to 10-sec holds over weeks.',cls:'pf-swap-out'},
+      breathing:{title:'Diaphragm Breathing — release',dose:'2 min',cue:'Inhale: belly rises, pelvic floor drops. Exhale: let it all relax. No squeezing today — just release.',cls:'pf-swap-in'},
+      reverse:{title:'Reverse Kegels (Mojo)',dose:'Gentle release/push 3–5 sec × 8–10',cue:'Think: let the pelvic floor drop and expand, like releasing to urinate.',cls:'pf-reverse'}
     }[kind];
     var article=document.createElement('article');
-    article.className='ex';
-    article.innerHTML='<div class="pficon"><span>Mojo</span><em>pelvic<br>floor</em></div><div class="exbody"><div class="extop"><h3>'+details.title+'</h3><span class="tag">Mojo</span></div><p class="dose">'+details.dose+'</p><p class="cue">'+details.cue+'</p></div>';
+    article.className='ex '+details.cls;
+    var focusBadge=kind==='reverse'?'<span class="tight-focus">Focus today</span>':'';
+    article.innerHTML='<div class="pficon"><span>Mojo</span><em>pelvic<br>floor</em></div><div class="exbody"><div class="extop"><h3>'+details.title+'</h3>'+focusBadge+'<span class="tag">Mojo</span></div><p class="dose">'+details.dose+'</p><p class="cue">'+details.cue+'</p></div>';
     return article;
   }
   daySections.forEach(function(section,index){
@@ -709,149 +915,20 @@ misalignment — if pain persists, see a physio. And if ED is new or persistent,
       :'Stretch and release are covered by today\'s mobility work and deep breathing — there are no Happy Baby, Butterfly, or Frog stretches today.';
     var intro=document.createElement('div');
     intro.className='pf-group-intro';
-    intro.innerHTML='<h3 id="pelvic-floor-day-'+(index+1)+'">Pelvic Floor</h3><p><b>Do all three every day</b> — Mojo\'s physio guidance: with a weak or normal pelvic floor, do the full set. '+stretchSentence+'</p><p class="pf-group-safety"><b>If your pelvic floor feels tight or painful</b> — pelvic pain, pain on ejaculation, frequent urination — skip the pulses and holds, stick to breathing and stretching, and see a doctor or pelvic-floor physiotherapist.</p>';
+    intro.innerHTML='<h3 id="pelvic-floor-day-'+(index+1)+'">Pelvic Floor</h3><p><b>Do all three every day</b> — Mojo\'s physio guidance: with a weak or normal pelvic floor, do the full set. '+stretchSentence+'</p><p class="pf-group-safety"><b>If your pelvic floor feels tight or painful</b> — pelvic pain, pain on ejaculation, frequent urination — skip the pulses and holds, stick to breathing and stretching, and see a doctor or pelvic-floor physiotherapist. Use the <b>Tight/sore today</b> switch at the top and the app swaps them out for you.</p><p class="pf-tight-note"><b>Tight/sore mode is on:</b> pulses and holds are swapped out today. Breathing and reverse kegels are your pelvic-floor work.</p>';
     group.appendChild(intro);
     group.appendChild(pelvicFloorCard('pulses'));
     group.appendChild(pelvicFloorCard('holds'));
+    group.appendChild(pelvicFloorCard('breathing'));
     group.appendChild(pelvicFloorCard('reverse'));
     existingCard.replaceWith(group);
   });
-  var dayNav=document.querySelector('nav.days');
-  var selectorStack=document.querySelector('.selector-stack');
-  var weekButtons=Array.prototype.slice.call(document.querySelectorAll('.week-picker button'));
-  var currentWeek=1;
-  var dayShortLabels=dayLinks.map(function(link){return link.textContent.trim();});
-  var dayCompletionKeys=dayLinks.map(function(link,index){return 'Day '+(index+1);});
-  var completionByWeek={};
-  var currentDayIndex=0;
-  var timerControllers=[];
-  function pauseTimersInSection(section){
-    if(!section||typeof timerControllers==='undefined'||!timerControllers){return;}
-    timerControllers.slice().forEach(function(ctrl){
-      if(ctrl&&ctrl.widget&&section.contains(ctrl.widget)&&typeof ctrl.pause==='function'){ctrl.pause();}
-    });
-  }
-  function syncHashState(){
-    try{
-      var masks=[];var any=false;
-      for(var w=1;w<=8;w++){
-        var m=0;var st=completionByWeek[w]||{};
-        for(var d=0;d<7;d++){if(st['Day '+(d+1)]){m|=(1<<d);any=true;}}
-        masks.push(m);
-      }
-      var hash='#d'+(currentDayIndex+1)+'-w'+currentWeek;
-      if(document.documentElement.classList.contains('light')){hash+='-light';}
-      if(any){hash+='-done.'+masks.join('.');}
-      if(window.location.hash!==hash&&window.history&&window.history.replaceState){
-        window.history.replaceState(null,'',hash);
-      }
-    }catch(e){}
-  }
-  function parseHashState(){
-    var out={};
-    try{
-      var h=window.location.hash||'';
-      var dm=h.match(/d([1-7])(?![0-9])/);if(!dm){dm=h.match(/d([1-7])$/);}
-      if(dm){out.day=parseInt(dm[1],10);}
-      var wm=h.match(/-w([1-8])(?![0-9])/);if(wm){out.week=parseInt(wm[1],10);}
-      if(h.indexOf('-light')!==-1){out.light=true;}
-      var doneMatch=h.match(/done\.([0-9]+(?:\.[0-9]+)*)/);
-      if(doneMatch){out.masks=doneMatch[1].split('.').map(function(s){return parseInt(s,10)||0;});}
-    }catch(e){}
-    return out;
-  }
-  (function restoreFromHash(){
-    var saved=parseHashState();
-    if(saved.week){currentWeek=saved.week;}
-    weekButtons.forEach(function(button,index){
-      button.setAttribute('aria-pressed',String(index+1===currentWeek));
-    });
-    if(saved.masks){
-      saved.masks.forEach(function(mask,wi){
-        if(!mask){return;}
-        var st=completionByWeek[wi+1]||(completionByWeek[wi+1]={});
-        for(var d=0;d<7;d++){if(mask&(1<<d)){st['Day '+(d+1)]=true;}}
-      });
-    }
-    if(saved.light){
-      document.documentElement.classList.add('light');
-      updateThemeButton();
-    }
-    if(saved.day){currentDayIndex=saved.day-1;}
-  })();
+
+  /* ---------- Cardio + day switcher + manual day-complete ---------- */
   var dayHeadings=daySections.map(function(section){
     var text=section.querySelector('h2').textContent;
     var parts=text.split(' — ');
     return {day:parts[0],focus:parts.slice(1).join(' — ')};
-  });
-  function dayIsComplete(index){
-    return Boolean(completionByWeek[currentWeek]&&completionByWeek[currentWeek][dayCompletionKeys[index]]);
-  }
-  function renderCompletionState(){
-    dayLinks.forEach(function(link,index){
-      var done=dayIsComplete(index);
-      link.textContent=dayShortLabels[index]+(done?' ✓':'');
-      link.classList.toggle('is-complete',done);
-      link.setAttribute('aria-label',dayHeadings[index].day+(done?', complete for week '+currentWeek:''));
-    });
-    daySections.forEach(function(section,index){
-      var button=section.querySelector('.day-completion');
-      if(!button){return;}
-      var done=dayIsComplete(index);
-      button.textContent=done?'✓ '+dayHeadings[index].day+' done — tap to undo':'Mark '+dayHeadings[index].day+' as done';
-      button.classList.toggle('is-done',done);
-      button.setAttribute('aria-pressed',String(done));
-    });
-  }
-  function toggleDayCompletion(index){
-    var weekState=completionByWeek[currentWeek]||(completionByWeek[currentWeek]={});
-    weekState[dayCompletionKeys[index]]=!weekState[dayCompletionKeys[index]];
-    renderCompletionState();
-    syncHashState();
-  }
-  function setWeek(week){
-    currentWeek=week;
-    weekButtons.forEach(function(button,index){
-      button.setAttribute('aria-pressed',String(index+1===currentWeek));
-    });
-    updateWorkoutForWeek();
-    renderCompletionState();
-    syncHashState();
-  }
-  weekButtons.forEach(function(button,index){
-    button.addEventListener('click',function(){setWeek(index+1);});
-  });
-  function pauseVideosInSection(section){
-    Array.prototype.forEach.call(section.querySelectorAll('.video-demo'),function(demo){
-      if(typeof pauseDemo==='function'&&typeof clipTimers!=='undefined'&&clipTimers){pauseDemo(demo);}
-    });
-  }
-  function scrollDayToTop(section){
-    window.requestAnimationFrame(function(){
-      var navHeight=selectorStack?selectorStack.getBoundingClientRect().height:(dayNav?dayNav.getBoundingClientRect().height:0);
-      var y=window.scrollY+section.getBoundingClientRect().top-navHeight-10;
-      window.scrollTo({top:Math.max(0,y),behavior:'auto'});
-    });
-  }
-  function showDay(index,shouldScroll){
-    currentDayIndex=index;
-    daySections.forEach(function(section,i){
-      if(i===index){section.hidden=false;}
-      else{pauseVideosInSection(section);pauseTimersInSection(section);section.hidden=true;}
-    });
-    dayLinks.forEach(function(link,i){
-      if(i===index){link.setAttribute('aria-current','page');}
-      else{link.removeAttribute('aria-current');}
-    });
-    if(dayLinks[index]){
-      dayLinks[index].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
-    }
-    if(shouldScroll&&daySections[index]){scrollDayToTop(daySections[index]);}
-    syncHashState();
-  }
-  window.addEventListener('hashchange',function(){
-    var saved=parseHashState();
-    if(saved.day&&saved.day-1!==currentDayIndex){showDay(saved.day-1,false);}
   });
   daySections.forEach(function(section,index){
     var cardio=document.createElement('article');
@@ -881,50 +958,51 @@ misalignment — if pain persists, see a physio. And if ED is new or persistent,
     completionButton.addEventListener('click',function(){toggleDayCompletion(index);});
     section.appendChild(completionButton);
   });
-  renderCompletionState();
-  dayLinks.forEach(function(link,index){
-    link.addEventListener('click',function(event){event.preventDefault();showDay(index,true);});
-  });
-  showDay(currentDayIndex,false);
 
+  /* ---------- Exercise configs & progression (unchanged doses) ---------- */
   var configs=[
     {match:'Diaphragm Breathing',mode:'countdown',variants:[[120,1],[120,1],[120,1],[120,1]]},
     {match:'Cat-Cow',mode:'reps',variants:[[8,1],[10,1],[10,1],[12,1]]},
     {match:'Glute Bridge',mode:'reps',variants:[[12,3],[15,3],[15,4],[20,3]]},
-    {match:'Dead Bug',mode:'reps',variants:[[8,2],[10,2],[10,3],[12,3]]},
-    {match:'90/90 Hip Switches',mode:'reps',variants:[[6,2],[8,2],[8,2],[10,2]]},
+    {match:'Dead Bug',mode:'reps',perSide:true,variants:[[8,2],[10,2],[10,3],[12,3]]},
+    {match:'90/90 Hip Switches',mode:'reps',perSide:true,variants:[[6,2],[8,2],[8,2],[10,2]]},
     {match:'Frog Stretch',mode:'countdown',variants:[[60,2],[60,2],[75,2],[90,2]]},
-    {match:'Glute Kickback',mode:'reps',variants:[[12,2],[15,2],[15,3],[20,3]]},
-    {match:'Reverse Lunge',mode:'reps',variants:[[10,2],[12,2],[12,3],[15,3]]},
-    {match:'Bird Dog',mode:'reps',variants:[[8,2],[10,2],[10,3],[12,3]]},
-    {match:'Half-Kneeling Hip Flexor Stretch',mode:'countdown',variants:[[45,2],[60,2],[60,2],[75,2]]},
+    {match:'Glute Kickback',mode:'reps',perSide:true,variants:[[12,2],[15,2],[15,3],[20,3]]},
+    {match:'Reverse Lunge',mode:'reps',perSide:true,variants:[[10,2],[12,2],[12,3],[15,3]]},
+    {match:'Bird Dog',mode:'reps',perSide:true,variants:[[8,2],[10,2],[10,3],[12,3]]},
+    {match:'Half-Kneeling Hip Flexor Stretch',mode:'countdown',perSide:true,variants:[[45,2],[60,2],[60,2],[75,2]]},
     {match:'Butterfly',mode:'countdown',variants:[[60,2],[60,2],[60,2],[60,2]]},
     {match:'Deep Squat Hold',mode:'countdown',variants:[[45,3],[60,3],[60,3],[75,3]]},
     {match:'Happy Baby',mode:'countdown',variants:[[60,2],[60,2],[60,2],[60,2]]},
     {match:'Forearm Plank',mode:'countdown',variants:[[40,3],[50,3],[60,3],[60,4]]},
-    {match:'Kegel Pulses',mode:'reps',variants:[[10,2],[15,2],[15,3],[20,3]]},
-    {match:'Kegel Holds',mode:'holdreps',variants:[[10,2,5],[10,2,8],[12,3,10],[12,3,10]]},
+    {match:'Kegel Pulses',mode:'interval',squeeze:1,relax:1,variants:[[10,2],[15,2],[15,3],[20,3]]},
+    {match:'Kegel Holds',mode:'interval',variants:[[10,2,5],[10,2,8],[12,3,10],[12,3,10]]},
     {match:'Reverse Kegels',mode:'reps',variants:[[10,2],[12,2],[15,2],[15,3]]},
     {match:'Legs-Up-The-Wall V',mode:'countdown',variants:[[180,1],[240,1],[240,1],[300,1]]},
     {match:"Child's Pose (Wide Knee)",mode:'countdown',variants:[[90,1],[120,1],[120,1],[120,2]]},
-    {match:'Figure-4 Stretch',mode:'countdown',variants:[[45,1],[60,1],[60,1],[60,2]]},
-    {match:'Zip-Up Engagement',mode:'holdreps',variants:[[8,2,5],[10,2,5],[10,3,5],[12,3,5]]},
+    {match:'Figure-4 Stretch',mode:'countdown',perSide:true,variants:[[45,1],[60,1],[60,1],[60,2]]},
+    {match:'Zip-Up Engagement',mode:'interval',relax:3,variants:[[8,2,5],[10,2,5],[10,3,5],[12,3,5]]},
     {match:'Cardio',mode:'countdown',variants:[[900,1],[1200,1],[1500,1],[1800,1]]}
   ];
-  var activeTimerIds=[];
   function configForTitle(title){
-    var base=configs.find(function(item){return title.indexOf(item.match)===0;});
+    var base=null;
+    for(var i=0;i<configs.length;i++){
+      if(title.indexOf(configs[i].match)===0){base=configs[i];break;}
+    }
     if(!base){return null;}
     var bracket=Math.min(3,Math.floor((currentWeek-1)/2));
     var variant=base.variants[bracket];
-    return {match:base.match,mode:base.mode,amount:variant[0],sets:variant[1],hold:variant[2]||0};
+    var squeeze=base.squeeze||variant[2]||0;
+    var relax=base.relax||variant[2]||0;
+    return {match:base.match,mode:base.mode,perSide:Boolean(base.perSide),
+      amount:variant[0],sets:variant[1],hold:variant[2]||0,squeeze:squeeze,relax:relax};
   }
   function doseFor(config){
     var amount=config.amount,sets=config.sets;
     if(config.match==='Diaphragm Breathing'){return '2 min';}
     if(config.match==='Cat-Cow'){return amount+' slow reps';}
     if(config.match==='Glute Bridge'){return sets+' × '+amount+', 2-sec hold';}
-    if(config.match==='Dead Bug'||config.match==='90/90 Hip Switches'||config.match==='Glute Kickback'||config.match==='Reverse Lunge'||config.match==='Bird Dog'){return sets+' × '+amount+' / side';}
+    if(config.perSide&&config.mode==='reps'){return sets+' × '+amount+' / side';}
     if(config.match==='Frog Stretch'){return sets+' × '+amount+' sec';}
     if(config.match==='Half-Kneeling Hip Flexor Stretch'){return sets+' × '+amount+' sec / side';}
     if(config.match==='Butterfly'||config.match==='Deep Squat Hold'||config.match==='Happy Baby'||config.match==='Forearm Plank'){return sets+' × '+amount+' sec';}
@@ -940,351 +1018,631 @@ misalignment — if pain persists, see a physio. And if ED is new or persistent,
     }
     return sets+' × '+amount;
   }
-
-  var audioContext=null;
-  function ensureAudio(){
-    try{
-      if(!audioContext){
-        var AudioCtor=window.AudioContext||window.webkitAudioContext;
-        if(AudioCtor){audioContext=new AudioCtor();}
-      }
-      if(audioContext&&audioContext.state==='suspended'){audioContext.resume();}
-    }catch(e){}
-  }
-  function beep(){
-    try{
-      if(!audioContext){return;}
-      var oscillator=audioContext.createOscillator();
-      var gain=audioContext.createGain();
-      oscillator.type='sine';
-      oscillator.frequency.setValueAtTime(660,audioContext.currentTime);
-      gain.gain.setValueAtTime(.0001,audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(.16,audioContext.currentTime+.015);
-      gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.16);
-      oscillator.connect(gain);gain.connect(audioContext.destination);
-      oscillator.start();oscillator.stop(audioContext.currentTime+.18);
-    }catch(e){}
-  }
   function formatTime(seconds){
+    seconds=Math.max(0,Math.round(seconds));
     var mins=Math.floor(seconds/60);
     var secs=seconds%60;
     return String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0');
   }
-  function baseWidget(config){
+  function totalSeconds(config){
+    if(config.mode==='interval'){
+      return (config.squeeze+config.relax)*config.amount*config.sets;
+    }
+    return config.amount*config.sets*(config.perSide?2:1);
+  }
+  function totalReps(config){
+    return config.amount*config.sets*(config.perSide?2:1);
+  }
+  function breakdownFor(config){
+    var setsWord=config.sets===1?'set':'sets';
+    if(config.mode==='reps'){
+      if(config.match==='Cat-Cow'){return 'slow reps, one set — no counting taps, just move with your breath';}
+      if(config.perSide){return config.amount+' per side × '+config.sets+' '+setsWord+' — do both sides each set';}
+      if(config.match==='Glute Bridge'){return config.amount+' × '+config.sets+' '+setsWord+' · 2-sec hold at the top of each rep';}
+      if(config.match==='Reverse Kegels'){return config.amount+' × '+config.sets+' '+setsWord+' · gentle 3–5 sec release each rep';}
+      return config.amount+' × '+config.sets+' '+setsWord;
+    }
+    if(config.mode==='interval'){
+      if(config.match==='Kegel Pulses'){return 'Guided timer · 1-sec squeeze / 1-sec release × '+config.amount+' · '+config.sets+' '+setsWord+' — follow the beeps';}
+      if(config.match==='Kegel Holds'){return 'Guided timer · '+config.squeeze+'-sec squeeze / '+config.relax+'-sec relax × '+config.amount+' · '+config.sets+' '+setsWord+' — follow the beeps';}
+      return 'Guided timer · '+config.squeeze+'-sec hold / '+config.relax+'-sec relax × '+config.amount+' · '+config.sets+' '+setsWord+' — follow the beeps';
+    }
+    if(config.perSide){return config.amount+' sec per side × '+config.sets+' '+setsWord+' — one timer, switch sides at the halfway beep';}
+    if(config.sets>1){return config.sets+' × '+config.amount+' sec — one timer for the total';}
+    return 'One timer — press start, then Done when you finish';
+  }
+
+  /* ---------- Exercise registry ---------- */
+  var entries=[];
+  daySections.forEach(function(section,dayIndex){
+    var seen={};
+    Array.prototype.forEach.call(section.querySelectorAll('.ex'),function(card){
+      var heading=card.querySelector('h3');
+      if(!heading){return;}
+      var title=heading.textContent.trim();
+      var slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+      seen[slug]=(seen[slug]||0)+1;
+      var badge=document.createElement('span');
+      badge.className='upnext-badge';
+      badge.textContent='Up next';
+      var extop=card.querySelector('.extop');
+      if(extop){extop.appendChild(badge);}
+      entries.push({card:card,title:title,dayIndex:dayIndex,
+        key:slug+'-'+seen[slug],config:null,widget:null,ui:{},
+        timer:{id:null,remaining:0,total:0,endAt:0,running:false,started:false,lastPhase:-1,lastSegment:0}});
+    });
+  });
+  function countsForCompletion(entry){
+    if(state.tight&&entry.card.classList.contains('pf-swap-out')){return false;}
+    if(!state.tight&&entry.card.classList.contains('pf-swap-in')){return false;}
+    return true;
+  }
+  function isDone(entry){
+    var byWeek=state.doneEx[currentWeek];
+    return Boolean(byWeek&&byWeek[entry.dayIndex]&&byWeek[entry.dayIndex][entry.key]);
+  }
+  function setDoneStored(entry,value){
+    var byWeek=state.doneEx[currentWeek]||(state.doneEx[currentWeek]={});
+    var byDay=byWeek[entry.dayIndex]||(byWeek[entry.dayIndex]={});
+    if(value){byDay[entry.key]=true;}else{delete byDay[entry.key];}
+  }
+  function dayEntries(dayIndex){
+    return entries.filter(function(e){return e.dayIndex===dayIndex&&countsForCompletion(e);});
+  }
+  function nextIncomplete(dayIndex,afterEntry){
+    var list=dayEntries(dayIndex);
+    var start=0;
+    if(afterEntry){
+      var idx=list.indexOf(afterEntry);
+      if(idx!==-1){start=idx+1;}
+    }
+    for(var i=start;i<list.length;i++){if(!isDone(list[i])){return list[i];}}
+    for(var j=0;j<start&&j<list.length;j++){if(!isDone(list[j])){return list[j];}}
+    return null;
+  }
+  function reducedMotion(){
+    try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}
+  }
+  function scrollToCard(card){
+    window.setTimeout(function(){
+      card.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'});
+    },350);
+  }
+
+  /* ---------- Widgets: total + one Done button (+ timer when timed) ---------- */
+  function buildWidget(entry){
+    var config=entry.config;
+    var cue=entry.card.querySelector('.cue');
+    if(!config||!cue){return;}
     var widget=document.createElement('div');
     widget.className='timer-widget';
-    widget.setAttribute('data-mode',config.mode);
     var meta=document.createElement('div');
     meta.className='timer-meta';
-    var setLabel=document.createElement('span');
-    setLabel.className='timer-set';
-    var modeLabel=document.createElement('span');
-    modeLabel.textContent=config.mode==='countdown'?'Timer':'Rep counter';
-    meta.appendChild(setLabel);meta.appendChild(modeLabel);
+    var metaLeft=document.createElement('span');
+    metaLeft.textContent=config.mode==='reps'?'Total reps':config.mode==='interval'?'Guided timer':'Timer';
+    var metaRight=document.createElement('span');
+    metaRight.textContent='Week '+currentWeek;
+    meta.appendChild(metaLeft);meta.appendChild(metaRight);
+    widget.appendChild(meta);
+
+    var ui={};
+    if(config.mode==='reps'){
+      var total=document.createElement('div');
+      total.className='total-reps';
+      total.innerHTML=totalReps(config)+' <span>reps total</span>';
+      widget.appendChild(total);
+    }else{
+      var readout=document.createElement('div');
+      readout.className='timer-readout';
+      readout.setAttribute('role','timer');
+      widget.appendChild(readout);
+      ui.readout=readout;
+      if(config.mode==='interval'){
+        var phase=document.createElement('p');
+        phase.className='phase-label';
+        phase.textContent='Ready';
+        widget.appendChild(phase);
+        ui.phase=phase;
+      }
+      var controls=document.createElement('div');
+      controls.className='timer-controls';
+      var main=document.createElement('button');
+      main.type='button';main.className='timer-btn timer-primary';
+      main.textContent='Start';
+      main.setAttribute('aria-label','Start '+entry.title+' timer');
+      var reset=document.createElement('button');
+      reset.type='button';reset.className='timer-btn timer-reset';reset.textContent='Reset';
+      reset.setAttribute('aria-label','Reset '+entry.title);
+      controls.appendChild(main);controls.appendChild(reset);
+      widget.appendChild(controls);
+      ui.main=main;ui.reset=reset;
+      main.addEventListener('click',function(){toggleTimer(entry);});
+      reset.addEventListener('click',function(){resetEntry(entry);});
+    }
+    var breakdown=document.createElement('p');
+    breakdown.className='breakdown';
+    breakdown.textContent=breakdownFor(config);
+    widget.appendChild(breakdown);
+
+    var doneBtn=document.createElement('button');
+    doneBtn.type='button';doneBtn.className='done-btn';
+    doneBtn.textContent='✓ Done';
+    doneBtn.setAttribute('aria-label','Mark '+entry.title+' done');
+    doneBtn.addEventListener('click',function(){
+      ensureAudio();requestWakeLock();
+      if(isDone(entry)){undoEntry(entry);}
+      else{markDone(entry,'tap');}
+    });
+    widget.appendChild(doneBtn);
+    ui.doneBtn=doneBtn;
+
+    var foot=document.createElement('div');
+    foot.className='widget-foot';
     var status=document.createElement('p');
     status.className='timer-status';
     status.setAttribute('aria-live','polite');
     status.textContent='Ready';
-    widget.appendChild(meta);
-    widget.appendChild(status);
-    return {widget:widget,setLabel:setLabel,status:status};
-  }
-  function doneButtons(parts,title){
-    var row=document.createElement('div');
-    row.className='timer-done-row';
-    var setDone=document.createElement('button');
-    setDone.type='button';setDone.className='timer-btn timer-set-done';setDone.textContent='✓ Set done';
-    setDone.setAttribute('aria-label','Mark the current set of '+title+' done');
-    var exDone=document.createElement('button');
-    exDone.type='button';exDone.className='timer-btn timer-ex-done';exDone.textContent='✓ Exercise done';
-    exDone.setAttribute('aria-label','Mark '+title+' done');
-    row.appendChild(setDone);row.appendChild(exDone);
-    parts.widget.insertBefore(row,parts.status);
-    return {setDone:setDone,exDone:exDone};
-  }
-  function addCountdown(cue,config,title){
-    var parts=baseWidget(config);
-    var readout=document.createElement('div');
-    readout.className='timer-readout';
-    readout.setAttribute('role','timer');
-    var controls=document.createElement('div');
-    controls.className='timer-controls';
-    var main=document.createElement('button');
-    main.type='button';main.className='timer-btn timer-primary';
-    var reset=document.createElement('button');
-    reset.type='button';reset.className='timer-btn timer-reset';reset.textContent='Reset';
-    controls.appendChild(main);controls.appendChild(reset);
-    parts.widget.insertBefore(readout,parts.status);
-    parts.widget.appendChild(controls);
-    cue.insertAdjacentElement('afterend',parts.widget);
-    var doneBtns=doneButtons(parts,title);
+    foot.appendChild(status);
+    ui.status=status;
+    if(config.mode==='reps'){
+      var resetBtn=document.createElement('button');
+      resetBtn.type='button';resetBtn.className='widget-reset';resetBtn.textContent='Reset';
+      resetBtn.setAttribute('aria-label','Reset '+entry.title);
+      resetBtn.addEventListener('click',function(){resetEntry(entry);});
+      foot.appendChild(resetBtn);
+    }
+    widget.appendChild(foot);
 
-    var remaining=config.amount,currentSet=1,timerId=null,hasStarted=false,done=false,endAt=0;
-    function render(){
-      readout.textContent=formatTime(remaining);
-      parts.setLabel.textContent=done?'Done':'Set '+currentSet+' of '+config.sets;
-      main.textContent=done?'Done':timerId?'Pause':hasStarted?'Resume':'Start';
-      main.disabled=done;
-      doneBtns.setDone.disabled=done;doneBtns.exDone.disabled=done;
-      main.setAttribute('aria-label',main.textContent+' '+title+' timer');
-    }
-    function stopTimer(){
-      if(timerId){
-        window.clearInterval(timerId);
-        activeTimerIds=activeTimerIds.filter(function(id){return id!==timerId;});
-        timerId=null;
-      }
-    }
-    function syncRemaining(){
-      remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
-    }
-    function pauseTimer(silent){
-      if(!timerId){return;}
-      syncRemaining();
-      stopTimer();
-      hasStarted=true;
-      if(!silent){parts.status.textContent='Paused';}
-      render();
-    }
-    function finishSet(){
-      stopTimer();beep();
-      if(currentSet>=config.sets){
-        done=true;hasStarted=false;remaining=0;parts.status.textContent='Done';
-      }else{
-        currentSet+=1;remaining=config.amount;hasStarted=false;
-        parts.status.textContent='Set '+(currentSet-1)+' complete · next set ready';
-      }
-      render();
-    }
-    function tick(){
-      syncRemaining();
-      render();
-      if(remaining<=0){finishSet();}
-    }
-    main.addEventListener('click',function(){
-      if(done){return;}
-      ensureAudio();
-      if(timerId){
-        pauseTimer(false);
-        return;
-      }
-      hasStarted=true;
-      parts.status.textContent='Timer running';
-      endAt=Date.now()+remaining*1000;
-      timerId=window.setInterval(tick,200);
-      activeTimerIds.push(timerId);
-      tick();
-    });
-    reset.addEventListener('click',function(){
-      stopTimer();remaining=config.amount;currentSet=1;hasStarted=false;done=false;endAt=0;
-      parts.status.textContent='Ready';render();
-    });
-    doneBtns.setDone.addEventListener('click',function(){
-      if(done){return;}
-      finishSet();
-    });
-    doneBtns.exDone.addEventListener('click',function(){
-      if(done){return;}
-      stopTimer();beep();done=true;hasStarted=false;remaining=0;
-      parts.status.textContent='Done';render();
-    });
-    timerControllers.push({widget:parts.widget,pause:function(){pauseTimer(true);if(timerId===null&&hasStarted&&!done){parts.status.textContent='Paused — timer stopped when you left this day';}}});
-    render();
+    cue.insertAdjacentElement('afterend',widget);
+    entry.widget=widget;
+    entry.ui=ui;
+    entry.timer={id:null,remaining:config.mode==='reps'?0:totalSeconds(config),
+      total:config.mode==='reps'?0:totalSeconds(config),
+      endAt:0,running:false,started:false,lastPhase:-1,lastSegment:0};
+    renderEntry(entry);
   }
-  function addRepCounter(cue,config,title){
-    var parts=baseWidget(config);
-    var tap=document.createElement('button');
-    tap.type='button';tap.className='timer-btn timer-primary timer-rep';
-    var controls=document.createElement('div');
-    controls.className='timer-controls';
-    controls.style.gridTemplateColumns='minmax(0,1fr) 88px';
-    var spacer=document.createElement('span');
-    spacer.setAttribute('aria-hidden','true');
-    var reset=document.createElement('button');
-    reset.type='button';reset.className='timer-btn timer-reset';reset.textContent='Reset';
-    parts.widget.insertBefore(tap,parts.status);
-    controls.appendChild(spacer);controls.appendChild(reset);
-    parts.widget.appendChild(controls);
-    cue.insertAdjacentElement('afterend',parts.widget);
-    var doneBtns=doneButtons(parts,title);
-
-    var count=0,currentSet=1,done=false;
-    function render(){
-      parts.setLabel.textContent=done?'Done':'Set '+currentSet+' of '+config.sets;
-      tap.textContent=done?'Done':'Tap · '+count+' / '+config.amount;
-      tap.disabled=done;
-      doneBtns.setDone.disabled=done;doneBtns.exDone.disabled=done;
-      tap.setAttribute('aria-label',done?title+' complete':'Count '+title+' repetition '+(count+1)+' of '+config.amount);
+  function renderEntry(entry){
+    var done=isDone(entry);
+    entry.card.classList.toggle('is-done-card',done);
+    if(!entry.ui.doneBtn){return;}
+    entry.ui.doneBtn.textContent=done?'✓ Done — tap to undo':'✓ Done';
+    entry.ui.doneBtn.classList.toggle('is-done',done);
+    entry.ui.doneBtn.setAttribute('aria-label',done?'Undo '+entry.title:'Mark '+entry.title+' done');
+    entry.ui.doneBtn.setAttribute('aria-pressed',String(done));
+    if(entry.ui.readout){entry.ui.readout.textContent=formatTime(entry.timer.remaining);}
+    if(entry.ui.main){
+      entry.ui.main.textContent=done?'Done':entry.timer.running?'Pause':entry.timer.started?'Resume':'Start';
+      entry.ui.main.disabled=done;
     }
-    tap.addEventListener('click',function(){
-      if(done){return;}
-      count+=1;
-      if(count>=config.amount){
-        if(currentSet>=config.sets){
-          done=true;parts.status.textContent='Done';
-        }else{
-          parts.status.textContent='Set '+currentSet+' complete · set '+(currentSet+1)+' ready';
-          currentSet+=1;count=0;
+  }
+  function setupWidgets(){
+    entries.forEach(function(entry){
+      stopTimer(entry);
+      if(entry.widget){entry.widget.remove();entry.widget=null;}
+      entry.config=configForTitle(entry.title);
+      var dose=entry.card.querySelector('.dose');
+      if(entry.config&&dose){dose.textContent=doseFor(entry.config);}
+      buildWidget(entry);
+    });
+  }
+
+  /* ---------- Timers (wall-clock anchored) ---------- */
+  function stopTimer(entry){
+    if(entry.timer&&entry.timer.id){
+      window.clearInterval(entry.timer.id);
+      entry.timer.id=null;
+    }
+    if(entry.timer){entry.timer.running=false;}
+  }
+  function pauseTimer(entry,silent){
+    if(!entry.timer.running){return;}
+    entry.timer.remaining=Math.max(0,(entry.timer.endAt-Date.now())/1000);
+    stopTimer(entry);
+    if(!silent&&entry.ui.status){entry.ui.status.textContent='Paused';}
+    renderEntry(entry);
+  }
+  function toggleTimer(entry){
+    ensureAudio();requestWakeLock();
+    if(isDone(entry)){return;}
+    if(entry.timer.running){pauseTimer(entry,false);return;}
+    if(entry.timer.remaining<=0){entry.timer.remaining=entry.timer.total;}
+    entry.timer.started=true;
+    entry.timer.running=true;
+    entry.timer.endAt=Date.now()+entry.timer.remaining*1000;
+    entry.timer.lastPhase=-1;
+    entry.timer.lastSegment=Math.floor((entry.timer.total-entry.timer.remaining)/Math.max(1,entry.config.amount));
+    if(entry.ui.status){entry.ui.status.textContent='Timer running';}
+    entry.timer.id=window.setInterval(function(){tickTimer(entry);},200);
+    renderEntry(entry);
+    tickTimer(entry);
+  }
+  function phaseAt(entry,elapsed){
+    var config=entry.config;
+    var cycle=config.squeeze+config.relax;
+    var repIndex=Math.floor(elapsed/cycle);
+    var within=elapsed-repIndex*cycle;
+    var squeezing=within<config.squeeze;
+    var setIndex=Math.floor(repIndex/config.amount)+1;
+    var repInSet=(repIndex%config.amount)+1;
+    var label;
+    if(config.match==='Kegel Pulses'){label=squeezing?'Squeeze':'Release';}
+    else if(config.match==='Kegel Holds'){label=squeezing?'Squeeze — hold':'Relax';}
+    else{label=squeezing?'Zip up — hold':'Relax';}
+    return {index:repIndex*2+(squeezing?0:1),squeezing:squeezing,
+      text:label+' · rep '+repInSet+' of '+config.amount+' · set '+Math.min(setIndex,config.sets)+' of '+config.sets};
+  }
+  function tickTimer(entry){
+    var remaining=(entry.timer.endAt-Date.now())/1000;
+    if(remaining<=0){
+      entry.timer.remaining=0;
+      stopTimer(entry);
+      if(entry.ui.phase){entry.ui.phase.textContent='Done';}
+      renderEntry(entry);
+      beep(880,.22);
+      window.setTimeout(function(){beep(880,.22);},260);
+      vibrate([200,100,200]);
+      markDone(entry,'timer');
+      return;
+    }
+    entry.timer.remaining=remaining;
+    var elapsed=entry.timer.total-remaining;
+    if(entry.config.mode==='interval'){
+      var phase=phaseAt(entry,elapsed);
+      if(phase.index!==entry.timer.lastPhase){
+        var first=entry.timer.lastPhase===-1;
+        entry.timer.lastPhase=phase.index;
+        if(entry.ui.phase){entry.ui.phase.textContent=phase.text;}
+        if(!first||elapsed>0.25){
+          beep(phase.squeezing?760:520,.12);
+          vibrate(phase.squeezing?45:25);
         }
-      }else{parts.status.textContent='Keep going';}
-      render();
-    });
-    doneBtns.setDone.addEventListener('click',function(){
-      if(done){return;}
-      ensureAudio();beep();
-      if(currentSet>=config.sets){
-        done=true;parts.status.textContent='Done';
-      }else{
-        parts.status.textContent='Set '+currentSet+' done · set '+(currentSet+1)+' ready';
-        currentSet+=1;count=0;
       }
-      render();
-    });
-    doneBtns.exDone.addEventListener('click',function(){
-      if(done){return;}
-      ensureAudio();beep();
-      done=true;parts.status.textContent='Done';
-      render();
-    });
-    reset.addEventListener('click',function(){
-      count=0;currentSet=1;done=false;parts.status.textContent='Ready';render();
-    });
-    parts.status.textContent='Tap per rep — or tap Set done when you finish the set';
-    render();
-  }
-
-  function addHoldRepCounter(cue,config,title){
-    var parts=baseWidget(config);
-    var tap=document.createElement('button');
-    tap.type='button';tap.className='timer-btn timer-primary timer-rep';
-    var controls=document.createElement('div');
-    controls.className='timer-controls';
-    controls.style.gridTemplateColumns='minmax(0,1fr) 88px';
-    var spacer=document.createElement('span');
-    spacer.setAttribute('aria-hidden','true');
-    var reset=document.createElement('button');
-    reset.type='button';reset.className='timer-btn timer-reset';reset.textContent='Reset';
-    var readout=document.createElement('div');
-    readout.className='timer-readout';
-    readout.setAttribute('role','timer');
-    readout.textContent=formatTime(config.hold||5);
-    parts.widget.insertBefore(readout,parts.status);
-    parts.widget.insertBefore(tap,parts.status);
-    controls.appendChild(spacer);controls.appendChild(reset);
-    parts.widget.appendChild(controls);
-    cue.insertAdjacentElement('afterend',parts.widget);
-    var doneBtns=doneButtons(parts,title);
-
-    var count=0,currentSet=1,done=false,holdId=null,holdEndAt=0;
-    function render(holdLeft){
-      parts.setLabel.textContent=done?'Done':'Set '+currentSet+' of '+config.sets;
-      if(holdId){
-        tap.textContent='Hold… '+holdLeft+'s';
-        tap.disabled=true;
-        readout.textContent=formatTime(holdLeft);
-      }else{
-        tap.textContent=done?'Done':'Tap to start hold · '+count+' / '+config.amount;
-        tap.disabled=done;
-        doneBtns.setDone.disabled=done;doneBtns.exDone.disabled=done;
-        readout.textContent=formatTime(config.hold||5);
-      }
-      tap.setAttribute('aria-label',done?title+' complete':'Start '+(config.hold||5)+'-second hold for '+title+', repetition '+(count+1)+' of '+config.amount);
-    }
-    function stopHold(countRep){
-      if(holdId){window.clearInterval(holdId);activeTimerIds=activeTimerIds.filter(function(id){return id!==holdId;});holdId=null;}
-      if(!countRep){render(config.hold||5);return;}
-      beep();
-      count+=1;
-      if(count>=config.amount){
-        if(currentSet>=config.sets){
-          done=true;parts.status.textContent='Done';
-        }else{
-          parts.status.textContent='Set '+currentSet+' complete · set '+(currentSet+1)+' ready';
-          currentSet+=1;count=0;
+    }else if(entry.config.amount>0&&entry.config.sets*(entry.config.perSide?2:1)>1){
+      var segment=Math.floor(elapsed/entry.config.amount);
+      if(segment!==entry.timer.lastSegment){
+        entry.timer.lastSegment=segment;
+        var halfway=entry.config.perSide&&Math.abs(elapsed-entry.timer.total/2)<entry.config.amount;
+        beep(halfway?920:620,.16);
+        vibrate(halfway?[120,60,120]:70);
+        if(entry.ui.status){
+          entry.ui.status.textContent=halfway?'Switch sides now':entry.config.perSide?'Keep going — switch sides at the halfway beep':'Round '+(segment+1)+' — keep going';
         }
-      }else{parts.status.textContent='Rep counted — tap for the next hold';}
-      render(config.hold||5);
-    }
-    function holdTick(){
-      var left=Math.max(0,Math.ceil((holdEndAt-Date.now())/1000));
-      if(left<=0){stopHold(true);return;}
-      render(left);
-    }
-    tap.addEventListener('click',function(){
-      if(done||holdId){return;}
-      ensureAudio();
-      parts.status.textContent='Hold — keep the engagement for '+(config.hold||5)+' seconds';
-      holdEndAt=Date.now()+(config.hold||5)*1000;
-      holdId=window.setInterval(holdTick,200);
-      activeTimerIds.push(holdId);
-      holdTick();
-    });
-    function cancelHold(){
-      if(holdId){window.clearInterval(holdId);activeTimerIds=activeTimerIds.filter(function(id){return id!==holdId;});holdId=null;}
-    }
-    doneBtns.setDone.addEventListener('click',function(){
-      if(done){return;}
-      cancelHold();
-      ensureAudio();beep();
-      if(currentSet>=config.sets){
-        done=true;parts.status.textContent='Done';
-      }else{
-        parts.status.textContent='Set '+currentSet+' done · set '+(currentSet+1)+' ready';
-        currentSet+=1;count=0;
+      }else if(entry.config.perSide&&entry.ui.status&&entry.timer.started){
+        entry.ui.status.textContent=elapsed<entry.timer.total/2?'First side — switch at the halfway beep':'Second side';
       }
-      render(config.hold||5);
-    });
-    doneBtns.exDone.addEventListener('click',function(){
-      if(done){return;}
-      cancelHold();
-      ensureAudio();beep();
-      done=true;parts.status.textContent='Done';
-      render(config.hold||5);
-    });
-    reset.addEventListener('click',function(){
-      if(holdId){window.clearInterval(holdId);activeTimerIds=activeTimerIds.filter(function(id){return id!==holdId;});holdId=null;}
-      count=0;currentSet=1;done=false;parts.status.textContent='Ready';render(config.hold||5);
-    });
-    timerControllers.push({widget:parts.widget,pause:function(){
-      if(holdId){window.clearInterval(holdId);activeTimerIds=activeTimerIds.filter(function(id){return id!==holdId;});holdId=null;parts.status.textContent='Hold cancelled — you left this day';render(config.hold||5);}
-    }});
-    parts.status.textContent='Tap to start each hold — or tap Set done when you finish the set';
-    render(config.hold||5);
+    }
+    renderEntry(entry);
   }
 
-  function setupTimers(){
-    activeTimerIds.forEach(function(id){window.clearInterval(id);});
-    activeTimerIds=[];
-    timerControllers.length=0;
-    Array.prototype.forEach.call(document.querySelectorAll('.timer-widget'),function(widget){widget.remove();});
-    Array.prototype.forEach.call(document.querySelectorAll('.ex'),function(card){
-      var heading=card.querySelector('h3');
-      var cue=card.querySelector('.cue');
-      if(!heading||!cue){return;}
-      var title=heading.textContent.trim();
-      var config=configForTitle(title);
-      if(!config){return;}
-      if(config.mode==='countdown'){addCountdown(cue,config,title);}
-      else if(config.mode==='holdreps'){addHoldRepCounter(cue,config,title);}
-      else{addRepCounter(cue,config,title);}
-    });
+  /* ---------- Done / undo / reset ---------- */
+  var toastEntry=null,toastTimeout=null;
+  function showToast(text,entry){
+    var toast=document.getElementById('undo-toast');
+    document.getElementById('undo-text').textContent=text;
+    toastEntry=entry;
+    toast.hidden=false;
+    if(toastTimeout){window.clearTimeout(toastTimeout);}
+    toastTimeout=window.setTimeout(hideToast,7000);
   }
-  function updateWorkoutForWeek(){
+  function hideToast(){
+    document.getElementById('undo-toast').hidden=true;
+    toastEntry=null;
+    if(toastTimeout){window.clearTimeout(toastTimeout);toastTimeout=null;}
+  }
+  document.getElementById('undo-btn').addEventListener('click',function(){
+    if(toastEntry){undoEntry(toastEntry);}
+  });
+
+  function markDone(entry,source){
+    if(isDone(entry)){return;}
+    pauseTimer(entry,true);
+    setDoneStored(entry,true);
+    persist();
+    renderEntry(entry);
+    if(entry.ui.status){entry.ui.status.textContent='Done';}
+    if(source==='tap'){beep(660,.14);vibrate(60);}
+    var dayNowComplete=checkDayAuto(entry.dayIndex);
+    renderProgress();
+    updateUpNext();
+    var next=nextIncomplete(entry.dayIndex,entry);
+    if(dayNowComplete){
+      showToast(dayHeadings[entry.dayIndex].day+' complete — nice work',entry);
+      stopRest();
+      if(weekCompleteCount()===7){
+        window.setTimeout(function(){window.scrollTo({top:0,behavior:reducedMotion()?'auto':'smooth'});},400);
+      }else{
+        var btn=daySections[entry.dayIndex].querySelector('.day-completion');
+        if(btn){scrollToCard(btn);}
+      }
+    }else{
+      showToast(entry.title+' done',entry);
+      if(next&&entry.dayIndex===currentDayIndex){
+        startRest(state.restSec,next.title);
+        scrollToCard(next.card);
+      }
+    }
+  }
+  function undoEntry(entry){
+    if(!isDone(entry)){hideToast();return;}
+    setDoneStored(entry,false);
+    persist();
+    if(entry.timer.total>0&&entry.timer.remaining<=0){
+      entry.timer.remaining=entry.timer.total;
+      entry.timer.started=false;
+    }
+    renderEntry(entry);
+    if(entry.ui.status){entry.ui.status.textContent=entry.timer.started?'Paused — resume when ready':'Ready';}
+    if(entry.ui.phase){entry.ui.phase.textContent='Ready';}
+    checkDayAuto(entry.dayIndex);
+    renderProgress();
+    updateUpNext();
+    stopRest();
+    hideToast();
+    vibrate(30);
+  }
+  function resetEntry(entry){
+    stopTimer(entry);
+    setDoneStored(entry,false);
+    persist();
+    entry.timer.remaining=entry.timer.total;
+    entry.timer.started=false;
+    entry.timer.lastPhase=-1;
+    entry.timer.lastSegment=0;
+    renderEntry(entry);
+    if(entry.ui.status){entry.ui.status.textContent='Ready';}
+    if(entry.ui.phase){entry.ui.phase.textContent='Ready';}
+    checkDayAuto(entry.dayIndex);
+    renderProgress();
+    updateUpNext();
+  }
+
+  /* ---------- Day / week completion & progress ---------- */
+  function dayIsComplete(index){
+    return Boolean(state.doneDays[currentWeek]&&state.doneDays[currentWeek][index]);
+  }
+  function weekCompleteCount(){
+    var n=0;
+    for(var d=0;d<7;d++){if(dayIsComplete(d)){n++;}}
+    return n;
+  }
+  function checkDayAuto(dayIndex){
+    var list=dayEntries(dayIndex);
+    var allDone=list.length>0&&list.every(function(e){return isDone(e);});
+    var was=dayIsComplete(dayIndex);
+    var weekState=state.doneDays[currentWeek]||(state.doneDays[currentWeek]={});
+    if(allDone&&!was){
+      weekState[dayIndex]=true;
+      persist();
+      vibrate([120,60,120]);
+      return true;
+    }
+    if(!allDone&&was){
+      weekState[dayIndex]=false;
+      persist();
+    }
+    return false;
+  }
+  function toggleDayCompletion(index){
+    ensureAudio();
+    var weekState=state.doneDays[currentWeek]||(state.doneDays[currentWeek]={});
+    weekState[index]=!weekState[index];
+    persist();
+    if(weekState[index]){beep(660,.14);vibrate([120,60,120]);}
+    renderProgress();
+    updateUpNext();
+  }
+  function renderProgress(){
+    var done=weekCompleteCount();
+    document.getElementById('progress-text').textContent=
+      'Week '+currentWeek+' of 8 · '+done+' of 7 days done';
+    document.getElementById('progress-pct').textContent=Math.round(done/7*100)+'%';
+    document.getElementById('progress-fill').style.width=(done/7*100)+'%';
+    dayLinks.forEach(function(link,index){
+      var isComplete=dayIsComplete(index);
+      link.textContent='D'+(index+1)+(isComplete?' ✓':'');
+      link.classList.toggle('is-complete',isComplete);
+      link.setAttribute('aria-label',dayHeadings[index].day+(isComplete?', complete for week '+currentWeek:''));
+    });
+    daySections.forEach(function(section,index){
+      var button=section.querySelector('.day-completion');
+      if(!button){return;}
+      var isComplete=dayIsComplete(index);
+      button.textContent=isComplete?'✓ '+dayHeadings[index].day+' done — tap to undo':'Mark '+dayHeadings[index].day+' as done';
+      button.classList.toggle('is-done',isComplete);
+      button.setAttribute('aria-pressed',String(isComplete));
+    });
+    var banner=document.getElementById('week-banner');
+    if(done===7){
+      banner.hidden=false;
+      if(currentWeek<8){
+        document.getElementById('week-banner-title').textContent='Week '+currentWeek+' complete';
+        document.getElementById('week-banner-text').textContent='All 7 days done. Ready to move up?';
+        document.getElementById('week-banner-btn').textContent='Start Week '+(currentWeek+1)+' →';
+      }else{
+        document.getElementById('week-banner-title').textContent='Program complete';
+        document.getElementById('week-banner-text').textContent='All 8 weeks done. Run it back from Week 1 to keep the gains.';
+        document.getElementById('week-banner-btn').textContent='Back to Week 1';
+      }
+    }else{
+      banner.hidden=true;
+    }
+  }
+  document.getElementById('week-banner-btn').addEventListener('click',function(){
+    var target=currentWeek<8?currentWeek+1:1;
+    setWeek(target);
+    showDay(firstUnfinishedDay(),true);
+  });
+  function firstUnfinishedDay(){
+    for(var d=0;d<7;d++){if(!dayIsComplete(d)){return d;}}
+    return 6;
+  }
+  function updateUpNext(){
+    entries.forEach(function(e){e.card.classList.remove('is-up-next');});
+    var next=nextIncomplete(currentDayIndex,null);
+    if(next&&!dayIsComplete(currentDayIndex)){next.card.classList.add('is-up-next');}
+    else if(next){next.card.classList.add('is-up-next');}
+  }
+
+  /* ---------- Rest timer ---------- */
+  var rest={id:null,endAt:0,remaining:0,hideTimeout:null};
+  function renderRestValue(){
+    document.getElementById('rest-value').textContent='Rest '+formatTime(state.restSec);
+  }
+  function adjustRestDefault(delta){
+    state.restSec=Math.min(300,Math.max(15,state.restSec+delta));
+    persist();
+    renderRestValue();
+  }
+  document.getElementById('rest-minus').addEventListener('click',function(){adjustRestDefault(-15);});
+  document.getElementById('rest-plus').addEventListener('click',function(){adjustRestDefault(15);});
+  document.getElementById('rest-start').addEventListener('click',function(){
+    ensureAudio();requestWakeLock();
+    var next=nextIncomplete(currentDayIndex,null);
+    startRest(state.restSec,next?next.title:'');
+  });
+  function startRest(seconds,nextTitle){
+    stopRestTimers();
+    rest.remaining=seconds;
+    rest.endAt=Date.now()+seconds*1000;
+    var bar=document.getElementById('rest-bar');
+    bar.hidden=false;
+    document.body.classList.add('rest-active');
+    document.getElementById('rest-next').textContent=nextTitle?('Up next: '+nextTitle):'';
+    document.getElementById('rest-count').textContent=formatTime(seconds);
+    rest.id=window.setInterval(tickRest,200);
+  }
+  function tickRest(){
+    var remaining=(rest.endAt-Date.now())/1000;
+    if(remaining<=0){
+      stopRestTimers();
+      document.getElementById('rest-count').textContent='0:00';
+      document.getElementById('rest-next').textContent='Rest done — go';
+      beep(880,.2);
+      window.setTimeout(function(){beep(880,.2);},250);
+      vibrate([160,80,160]);
+      rest.hideTimeout=window.setTimeout(stopRest,4500);
+      return;
+    }
+    rest.remaining=remaining;
+    document.getElementById('rest-count').textContent=formatTime(Math.ceil(remaining));
+  }
+  function stopRestTimers(){
+    if(rest.id){window.clearInterval(rest.id);rest.id=null;}
+    if(rest.hideTimeout){window.clearTimeout(rest.hideTimeout);rest.hideTimeout=null;}
+  }
+  function stopRest(){
+    stopRestTimers();
+    document.getElementById('rest-bar').hidden=true;
+    document.body.classList.remove('rest-active');
+  }
+  document.getElementById('rest-skip').addEventListener('click',stopRest);
+  document.getElementById('rest-bar-minus').addEventListener('click',function(){adjustRunningRest(-15);});
+  document.getElementById('rest-bar-plus').addEventListener('click',function(){adjustRunningRest(15);});
+  function adjustRunningRest(delta){
+    if(!rest.id){return;}
+    var remaining=Math.max(5,(rest.endAt-Date.now())/1000+delta);
+    rest.endAt=Date.now()+remaining*1000;
+    document.getElementById('rest-count').textContent=formatTime(Math.ceil(remaining));
+  }
+
+  /* ---------- Tight/sore toggle ---------- */
+  var tightToggle=document.getElementById('tight-toggle');
+  function renderTight(){
+    document.body.classList.toggle('tight-mode',state.tight);
+    tightToggle.textContent='Tight/sore today: '+(state.tight?'On':'Off');
+    tightToggle.setAttribute('aria-pressed',String(state.tight));
+  }
+  tightToggle.addEventListener('click',function(){
+    state.tight=!state.tight;
+    persist();
+    renderTight();
+    checkDayAuto(currentDayIndex);
+    renderProgress();
+    updateUpNext();
+    vibrate(30);
+  });
+
+  /* ---------- Week / day navigation ---------- */
+  var weekButtons=Array.prototype.slice.call(document.querySelectorAll('.week-picker button'));
+  var selectorStack=document.querySelector('.selector-stack');
+  function setWeek(week){
+    currentWeek=week;
+    weekButtons.forEach(function(button,index){
+      button.setAttribute('aria-pressed',String(index+1===currentWeek));
+    });
     daySections.forEach(function(section,index){
       section.querySelector('h2').textContent=dayHeadings[index].day+' — '+dayHeadings[index].focus;
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.ex'),function(card){
-      var heading=card.querySelector('h3');
-      var dose=card.querySelector('.dose');
-      if(!heading||!dose){return;}
-      var config=configForTitle(heading.textContent.trim());
-      if(config){dose.textContent=doseFor(config);}
-    });
-    setupTimers();
+    setupWidgets();
+    renderProgress();
+    updateUpNext();
+    persist();
   }
-  updateWorkoutForWeek();
+  weekButtons.forEach(function(button,index){
+    button.addEventListener('click',function(){ensureAudio();setWeek(index+1);});
+  });
+  function pauseVideosInSection(section){
+    Array.prototype.forEach.call(section.querySelectorAll('.video-demo'),function(demo){
+      if(typeof pauseDemo==='function'&&typeof clipTimers!=='undefined'&&clipTimers){pauseDemo(demo);}
+    });
+  }
+  function scrollDayToTop(section){
+    window.requestAnimationFrame(function(){
+      var navHeight=selectorStack?selectorStack.getBoundingClientRect().height:0;
+      var y=window.scrollY+section.getBoundingClientRect().top-navHeight-10;
+      window.scrollTo({top:Math.max(0,y),behavior:'auto'});
+    });
+  }
+  function showDay(index,shouldScroll){
+    currentDayIndex=index;
+    daySections.forEach(function(section,i){
+      if(i===index){section.hidden=false;}
+      else{
+        pauseVideosInSection(section);
+        entries.forEach(function(e){if(e.dayIndex===i){pauseTimer(e,true);}});
+        section.hidden=true;
+      }
+    });
+    dayLinks.forEach(function(link,i){
+      if(i===index){link.setAttribute('aria-current','page');}
+      else{link.removeAttribute('aria-current');}
+    });
+    if(dayLinks[index]){
+      dayLinks[index].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+    }
+    if(shouldScroll&&daySections[index]){scrollDayToTop(daySections[index]);}
+    updateUpNext();
+    persist();
+    requestWakeLock();
+  }
+  dayLinks.forEach(function(link,index){
+    link.addEventListener('click',function(event){event.preventDefault();showDay(index,true);});
+  });
+  window.addEventListener('hashchange',function(){
+    var saved=parseHashState();
+    if(saved.day&&saved.day-1!==currentDayIndex){showDay(saved.day-1,false);}
+  });
 
+  /* ---------- Launch: restore week, land on next unfinished day ---------- */
+  renderTight();
+  renderRestValue();
+  weekButtons.forEach(function(button,index){
+    button.setAttribute('aria-pressed',String(index+1===currentWeek));
+  });
+  setupWidgets();
+  renderProgress();
+  var launchDay=hashState.day?hashState.day-1:firstUnfinishedDay();
+  showDay(launchDay,false);
+  var launchList=dayEntries(launchDay);
+  var someDone=launchList.some(function(e){return isDone(e);});
+  var resumeTarget=nextIncomplete(launchDay,null);
+  if(someDone&&resumeTarget&&!dayIsComplete(launchDay)){
+    window.setTimeout(function(){
+      resumeTarget.card.scrollIntoView({behavior:'auto',block:'start'});
+    },60);
+  }
 
+  /* ---------- Demo videos (unchanged) ---------- */
   var videoDemos=Array.prototype.slice.call(document.querySelectorAll('.video-demo'));
   var youtubeApiReady=false;
   var youtubeApiFailed=false;
@@ -1308,7 +1666,6 @@ misalignment — if pain persists, see a physio. And if ED is new or persistent,
     alxKAuapzAo:0,
     E6sqUHFt6Ng:0
   };
-
   function videoStartOffset(demo){
     return videoStartOffsets[demo.getAttribute('data-video-id')]||0;
   }
@@ -1451,27 +1808,25 @@ misalignment — if pain persists, see a physio. And if ED is new or persistent,
       });
     }catch(e){showVideoFallback(demo);}
   }
-
   videoDemos.forEach(addPlaceholder);
-  var videoObserver=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      var demo=entry.target;
-      if(entry.isIntersecting&&!demo._player&&youtubeApiReady){createPlayer(demo);}
+  var videoObserver=new IntersectionObserver(function(entriesObs){
+    entriesObs.forEach(function(entryObs){
+      var demo=entryObs.target;
+      if(entryObs.isIntersecting&&!demo._player&&youtubeApiReady){createPlayer(demo);}
       if(demo._takenOver){
-        if(!entry.isIntersecting){pauseDemo(demo);}
+        if(!entryObs.isIntersecting){pauseDemo(demo);}
         return;
       }
-      if(entry.isIntersecting&&entry.intersectionRatio>=0.6){
+      if(entryObs.isIntersecting&&entryObs.intersectionRatio>=0.6){
         demo._shouldPlay=true;
         if(!demo._player&&youtubeApiReady){createPlayer(demo);}
         playDemo(demo);
-      }else if(!entry.isIntersecting||entry.intersectionRatio<0.6){
+      }else if(!entryObs.isIntersecting||entryObs.intersectionRatio<0.6){
         pauseDemo(demo);
       }
     });
   },{threshold:[0,0.6]});
   videoDemos.forEach(function(demo){videoObserver.observe(demo);});
-
   window.onYouTubeIframeAPIReady=function(){
     youtubeApiReady=true;
     videoDemos.forEach(function(demo){
